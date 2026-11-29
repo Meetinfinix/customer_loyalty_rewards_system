@@ -1,0 +1,374 @@
+
+/* =====================================
+   1. Global Settings
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f4f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --danger: #dc2626;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+.main-content {
+    min-height: 75vh;
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+/* =====================================
+   2. Header and Navigation
+===================================== */
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* =====================================
+   3. Headings and Text
+===================================== */
+
+h1, h2, h3 {
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* =====================================
+   4. Cards and Layout
+===================================== */
+
+.card {
+    background: var(--surface);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--surface);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.stat-card .number {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* =====================================
+   5. Forms
+===================================== */
+
+.form-card {
+    max-width: 500px;
+    margin: 25px auto;
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: var(--primary);
+}
+
+/* =====================================
+   6. Buttons
+===================================== */
+
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-danger {
+    background: var(--danger);
+}
+
+.btn-success {
+    background: var(--success);
+}
+
+.btn-secondary {
+    background: #475569;
+}
+
+/* =====================================
+   7. Alerts
+===================================== */
+
+.alert {
+    padding: 13px 16px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.alert.success {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.alert.error,
+.alert.danger {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.alert.info {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+/* =====================================
+   8. Tables
+===================================== */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+    font-size: 14px;
+}
+
+td {
+    font-size: 14px;
+}
+
+/* =====================================
+   9. Badges
+===================================== */
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge.active,
+.badge.fulfilled {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge.inactive,
+.badge.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =====================================
+   10. Footer
+===================================== */
+
+.site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   11. Homepage
+===================================== */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: var(--surface);
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 15px auto 25px;
+    color: var(--muted);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =====================================
+   12. Responsive Design
+===================================== */
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+}
