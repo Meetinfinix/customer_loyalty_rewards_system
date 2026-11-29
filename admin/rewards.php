@@ -37,6 +37,7 @@ $result = $conn->query("SELECT * FROM rewards ORDER BY id DESC");
     <a href="add_reward.php">Add New Reward</a>
 </p>
 
+
 <table border="1" cellpadding="10" cellspacing="0">
 
     <tr>
@@ -45,6 +46,7 @@ $result = $conn->query("SELECT * FROM rewards ORDER BY id DESC");
         <th>Description</th>
         <th>Points Required</th>
         <th>Created Date</th>
+        <th>Actions</th>
     </tr>
 
     <?php if ($result && $result->num_rows > 0): ?>
@@ -63,11 +65,30 @@ $result = $conn->query("SELECT * FROM rewards ORDER BY id DESC");
                 </td>
 
                 <td>
-                    <?php echo $reward['points_required']; ?>
+                    <?php echo (int)$reward['points_required']; ?>
                 </td>
 
                 <td>
                     <?php echo htmlspecialchars($reward['created_at'] ?? 'N/A'); ?>
+                </td>
+
+                <td>
+                    <a href="edit_reward.php?id=<?php echo $reward['id']; ?>">
+                        Edit
+                    </a>
+
+                    |
+
+                    <form method="POST" action="delete_reward.php"
+                          style="display:inline;"
+                          onsubmit="return confirm('Delete this reward?');">
+
+                        <input type="hidden" name="id"
+                               value="<?php echo $reward['id']; ?>">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
                 </td>
             </tr>
 
@@ -76,12 +97,13 @@ $result = $conn->query("SELECT * FROM rewards ORDER BY id DESC");
     <?php else: ?>
 
         <tr>
-            <td colspan="5">No rewards available.</td>
+            <td colspan="6">No rewards available.</td>
         </tr>
 
     <?php endif; ?>
 
 </table>
+
 
 </body>
 </html>
