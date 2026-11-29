@@ -79,6 +79,8 @@ if ($search != "") {
         <th>Loyalty Points</th>
         <th>Status</th>
         <th>Registered Date</th>
+        <th>Actions</th>
+        <th>Account Status</th>
     </tr>
 
     <?php if ($customers && $customers->num_rows > 0): ?>
@@ -110,6 +112,44 @@ if ($search != "") {
 
                 <td>
                     <?php echo htmlspecialchars($customer['created_at'] ?? 'N/A'); ?>
+                </td>
+                <td>
+                    <a href="edit_customer.php?id=<?php echo $customer['id']; ?>">
+                        Edit
+                    </a>
+
+                    |
+
+                    <form method="POST" action="delete_customer.php"
+                        style="display:inline;"
+                        onsubmit="return confirm('Are you sure you want to delete this customer?');">
+
+                        <input type="hidden" name="id"
+                            value="<?php echo $customer['id']; ?>">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+                <td>
+                    <form method="POST" action="update_customer_status.php">
+
+                        <input type="hidden" name="id"
+                            value="<?php echo $customer['id']; ?>">
+
+                        <?php if ($customer['status'] == 'Active'): ?>
+
+                            <input type="hidden" name="status" value="Inactive">
+                            <button type="submit">Deactivate</button>
+
+                        <?php else: ?>
+
+                            <input type="hidden" name="status" value="Active">
+                            <button type="submit">Activate</button>
+
+                        <?php endif; ?>
+
+                    </form>
                 </td>
             </tr>
 
